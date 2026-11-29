@@ -45,7 +45,11 @@ export default function HrQuotas() {
   return (
     <>
       <p className="muted card-subtitle">
-        On-duty time for the same period as the shift leaderboard{data.lastReset ? ` (since it was last reset)` : ` (all time, since the leaderboard has never been reset)`}, against a {data.quotaHours}-hour quota, or {data.iaQuotaHours} hours for Internal Affairs. Every current staff member appears here, even with 0 hours.
+        On-duty time for the same period as the shift leaderboard{data.lastReset ? ` (since it was last reset)` : ` (all time, since the leaderboard has never been reset)`}, {data.quotaOverride === 0
+          ? "and there is no quota this week."
+          : data.quotaOverride != null
+            ? `against a reduced ${data.quotaOverride}-hour quota this week, for everyone including Internal Affairs.`
+            : `against a ${data.quotaHours}-hour quota, or ${data.iaQuotaHours} hours for Internal Affairs.`} Every current staff member appears here, even with 0 hours.
       </p>
 
       <div className="card-grid" style={{ marginTop: 8 }}>
